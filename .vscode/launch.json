@@ -1,0 +1,16 @@
+{
+  "configurations": [
+    
+    {
+      "type": "java",
+      "name": "Spring Boot-UnidocEmrApi<unidoc-emr-api>",
+      "request": "launch",
+      "cwd": "${workspaceFolder}",
+      "mainClass": "org.unidoc.emr.UnidocEmrApi",
+      "projectName": "unidoc-emr-api",
+      "args": "",
+      "envFile": "${workspaceFolder}/.env",
+      "vmArgs": "-Dspring.profiles.active=dev",
+    }
+  ]
+}

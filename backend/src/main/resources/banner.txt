@@ -1,0 +1,6 @@
+
+   _   _   _     _   _   _
+  / \ / \ / \   / \ / \ / \
+ ( u  | n | i | | d | o | c )
+  \_/ \_/ \_/   \_/ \_/ \_/
+    Spring Boot v${spring-boot.version}

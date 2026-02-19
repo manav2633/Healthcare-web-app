@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Discharge Summary - {{PATIENT_NAME}}</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 6mm 8mm;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans', 'Noto Sans Devanagari', 'Noto Sans Gujarati', sans-serif;
+            font-size: 10pt;
+            color: #000;
+            margin: 0;
+            padding: 0;
+        }
+
+        .hindi {
+            font-family: 'Noto Sans Devanagari', 'Noto Sans', sans-serif;
+        }
+
+        .gujarati {
+            font-family: 'Noto Sans Gujarati', 'Noto Sans', sans-serif;
+        }
+
+        .page {
+            margin: 0;
+            background: #fff;
+        }
+
+        .header {
+            border-bottom: 2px solid #0a6b4e;
+            padding-bottom: 8px;
+            margin-bottom: 12px;
+            overflow: hidden;
+        }
+
+        .doctor-info {
+            float: left;
+            width: 75%;
+        }
+
+        .logo {
+            float: right;
+            width: 23%;
+            text-align: right;
+            font-weight: bold;
+            font-size: 12pt;
+            padding-top: 3px;
+        }
+
+        .doctor-info h1 {
+            margin: 0;
+            font-size: 15pt;
+            color: #0a6b4e;
+        }
+
+        .doctor-info p {
+            margin: 2px 0 0 0;
+            font-size: 9pt;
+            color: #000;
+        }
+
+        .document-title {
+            text-align: center;
+            font-size: 14pt;
+            font-weight: bold;
+            color: #0a6b4e;
+            margin: 10px 0;
+            padding: 6px;
+            border-top: 1px solid #ddd;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .patient-info {
+            padding: 8px 0;
+            margin-bottom: 12px;
+            font-size: 9pt;
+            overflow: hidden;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .patient-info-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 4px;
+        }
+
+        .patient-info-row>div {
+            flex: 1;
+        }
+
+        .patient-info .label {
+            font-weight: bold;
+            margin-right: 4px;
+        }
+
+        .section-title {
+            font-weight: bold;
+            font-size: 11pt;
+            color: #0a6b4e;
+            margin: 14px 0 6px 0;
+            padding-bottom: 3px;
+            border-bottom: 1px solid #0a6b4e;
+        }
+
+        .section-title:first-of-type {
+            margin-top: 8px;
+        }
+
+        .section-content {
+            font-size: 10pt;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .vitals {
+            font-size: 10pt;
+            line-height: 1.5;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 4px;
+        }
+
+        .vital-row {
+            overflow: hidden;
+        }
+
+        .vital-key {
+            float: left;
+            font-weight: 600;
+            width: 40%;
+            font-size: 9pt;
+        }
+
+        .vital-val {
+            float: left;
+            width: 60%;
+            text-align: left;
+            font-size: 9pt;
+        }
+
+        .empty {
+            color: #777;
+            font-style: italic;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 8px 0;
+            font-size: 9pt;
+        }
+
+        table th {
+            background-color: #0a6b4e;
+            color: white;
+            padding: 6px;
+            text-align: left;
+            font-weight: bold;
+            font-size: 9pt;
+        }
+
+        table td {
+            padding: 6px;
+            border-bottom: 1px solid #ddd;
+            vertical-align: top;
+            font-size: 9pt;
+        }
+
+        table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .med-name {
+            font-weight: bold;
+        }
+
+        .med-when {
+            font-size: 0.85em;
+            color: #666;
+            margin-top: 2px;
+        }
+
+        .med-label {
+            font-weight: 600;
+            color: #555;
+        }
+
+        .signature-section {
+            margin-top: 30px;
+            padding-top: 10px;
+            border-top: 1px solid #ddd;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .signature-left {
+            flex: 1;
+        }
+
+        .signature-right {
+            flex: 1;
+            text-align: right;
+        }
+
+        .signature-box {
+            display: inline-block;
+            text-align: center;
+        }
+
+        .footer {
+            position: fixed;
+            bottom: 6mm;
+            right: 8mm;
+            font-size: 8pt;
+            color: #555;
+        }
+
+        .two-column {
+            display: table;
+            width: 100%;
+            margin: 8px 0;
+        }
+
+        .column {
+            display: table-cell;
+            width: 50%;
+            padding: 0 8px;
+            vertical-align: top;
+        }
+
+        .column:first-child {
+            padding-left: 0;
+            border-right: 1px solid #ddd;
+        }
+
+        .column:last-child {
+            padding-right: 0;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page">
+
+        <!-- Header -->
+        <div class="header">
+            <div class="doctor-info">
+                <h1>{{DOCTOR_NAME}}</h1>
+                <p>{{DOCTOR_SPECIALTY}}</p>
+                <p>Contact: {{DOCTOR_CONTACT}} | Email: {{DOCTOR_EMAIL}}</p>
+            </div>
+            <div class="logo">UNIDOC</div>
+        </div>
+
+        <!-- Patient Information -->
+        <div class="patient-info" style="padding: 6px 0; margin-bottom: 8px; border-bottom: 1px solid #ddd;">
+            <div class="patient-info-row" style="margin-bottom: 2px;">
+                <div><span class="label">Name:</span> {{PATIENT_NAME}}</div>
+                <div><span class="label">Age/Gender:</span> {{PATIENT_AGE}}, {{PATIENT_GENDER}}</div>
+                <div><span class="label">MRN:</span> {{MRN}}</div>
+            </div>
+            <div class="patient-info-row" style="margin-bottom: 2px;">
+                <div><span class="label">Mobile:</span> {{MOBILE}}</div>
+                <div><span class="label">Admission Date:</span> {{ADMISSION_DATE}}</div>
+                <div><span class="label">Discharge Date:</span> {{DISCHARGE_DATE}}</div>
+            </div>
+        </div>
+
+        <!-- Primary Diagnosis -->
+        {{PRIMARY_DIAGNOSIS_SECTION}}
+
+        <!-- Indication for Admission -->
+        {{INDICATION_FOR_ADMISSION_SECTION}}
+
+        <!-- Hospital Course -->
+        {{HOSPITAL_COURSE_SECTION}}
+
+        <!-- Treatment During Admission -->
+        {{TREATMENT_DURING_ADMISSION_SECTION}}
+
+        <!-- Diagnostic Studies -->
+        {{DIAGNOSTIC_STUDIES_SECTION}}
+
+        <!-- Procedures Section -->
+        <!-- PROCEDURES_SECTION_START -->
+        <div class="section-title"
+            style="margin: 8px 0 4px 0; padding-bottom: 2px; font-weight: bold; color: #0a6b4e; font-size: 11pt;">
+            Procedures Performed</div>
+        <div class="section-content" style="font-size: 9.5pt; line-height: 1.4;">{{PROCEDURES}}</div>
+        <!-- PROCEDURES_SECTION_END -->
+
+        <!-- Consults Section -->
+        <!-- CONSULTS_SECTION_START -->
+        <div class="section-title"
+            style="margin: 8px 0 4px 0; padding-bottom: 2px; font-weight: bold; color: #0a6b4e; font-size: 11pt;">
+            Consultations</div>
+        <div class="section-content" style="font-size: 9.5pt; line-height: 1.4;">{{CONSULTS}}</div>
+        <!-- CONSULTS_SECTION_END -->
+
+        <!-- Consultation Details Table -->
+        <!-- CONSULTATION_DETAILS_SECTION_START -->
+        <div class="section-title"
+            style="margin: 8px 0 4px 0; padding-bottom: 2px; font-weight: bold; color: #0a6b4e; font-size: 11pt;">
+            Consultation Details</div>
+        <table style="margin: 4px 0; font-size: 9pt; width: 100%; border-collapse: collapse;">
+            <thead>
+                <tr>
+                    <th style="padding: 4px; background-color: #0a6b4e; color: white; font-weight: bold;">Type</th>
+                    <th style="padding: 4px; background-color: #0a6b4e; color: white; font-weight: bold;">Reason</th>
+                    <th style="padding: 4px; background-color: #0a6b4e; color: white; font-weight: bold;">Provider</th>
+                    <th style="padding: 4px; background-color: #0a6b4e; color: white; font-weight: bold;">Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{CONSULTATION_DETAILS}}
+            </tbody>
+        </table>
+        <!-- CONSULTATION_DETAILS_SECTION_END -->
+
+        <!-- Investigations Section -->
+        <!-- INVESTIGATIONS_SECTION_START -->
+        <div class="section-title"
+            style="margin: 8px 0 4px 0; padding-bottom: 2px; font-weight: bold; color: #0a6b4e; font-size: 11pt;">
+            Investigations During Stay</div>
+        <table style="margin: 4px 0; font-size: 9pt; width: 100%; border-collapse: collapse;">
+            <thead>
+                <tr>
+                    <th style="padding: 4px; background-color: #0a6b4e; color: white; font-weight: bold;">Investigation
+                    </th>
+                    <th style="padding: 4px; background-color: #0a6b4e; color: white; font-weight: bold;">Frequency</th>
+                    <th style="padding: 4px; background-color: #0a6b4e; color: white; font-weight: bold;">Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{INVESTIGATIONS}}
+            </tbody>
+        </table>
+        <!-- INVESTIGATIONS_SECTION_END -->
+
+        <!-- Medications During Stay -->
+        <!-- MEDICATIONS_STAY_SECTION_START -->
+        <div class="section-title"
+            style="margin: 8px 0 4px 0; padding-bottom: 2px; font-weight: bold; color: #0a6b4e; font-size: 11pt;">
+            Medications During Hospital Stay</div>
+        <table style="margin: 4px 0; font-size: 9pt; width: 100%; border-collapse: collapse;">
+            <thead>
+                <tr>
+                    <th style="padding: 4px; background-color: #0a6b4e; color: white; font-weight: bold;">Medication
+                    </th>
+                    <th style="padding: 4px; background-color: #0a6b4e; color: white; font-weight: bold;">Dosage</th>
+                    <th style="padding: 4px; background-color: #0a6b4e; color: white; font-weight: bold;">Duration</th>
+                    <th style="padding: 4px; background-color: #0a6b4e; color: white; font-weight: bold;">Start Date
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                {{MEDICATIONS_DURING_STAY}}
+            </tbody>
+        </table>
+        <!-- MEDICATIONS_STAY_SECTION_END -->
+
+        <!-- Discharge Plan -->
+        <div class="section-title"
+            style="margin: 8px 0 4px 0; padding-bottom: 2px; font-weight: bold; color: #0a6b4e; font-size: 11pt;">
+            Discharge Plan</div>
+        <div class="two-column" style="display: flex; gap: 12px; margin: 4px 0;">
+            <div style="flex: 1;">
+                <div style="margin-bottom: 3px;"><strong>Disposition:</strong> {{DISPOSITION}}</div>
+                <div><strong>Condition at Discharge:</strong> {{CONDITION_AT_DISCHARGE}}</div>
+            </div>
+            <!-- Vitals at Discharge -->
+            <!-- VITALS_DISCHARGE_SECTION_START -->
+            <div style="flex: 1;">
+                <div style="font-weight: bold; margin-bottom: 3px; font-size: 9.5pt;">Vitals at Discharge:</div>
+                <div class="vitals"
+                    style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; font-size: 9pt;">
+                    {{VITALS_ROWS}}
+                </div>
+            </div>
+            <!-- VITALS_DISCHARGE_SECTION_END -->
+        </div>
+
+        <!-- Physical Exam at Discharge -->
+        <!-- PHYSICAL_EXAM_SECTION_START -->
+        <div style="margin-top: 6px;">
+            <strong>Physical Examination at Discharge:</strong>
+            <div class="section-content" style="font-size: 9.5pt; line-height: 1.4; margin-top: 2px;">{{PHYSICAL_EXAM}}
+            </div>
+        </div>
+        <!-- PHYSICAL_EXAM_SECTION_END -->
+
+        <!-- Home Medications -->
+        <!-- HOME_MEDICATIONS_SECTION_START -->
+        <div class="section-title"
+            style="margin: 8px 0 4px 0; padding-bottom: 2px; font-weight: bold; color: #0a6b4e; font-size: 11pt;">
+            Medications to Continue at Home</div>
+        <table style="margin: 4px 0; font-size: 9pt; width: 100%; border-collapse: collapse;">
+            <thead>
+                <tr>
+                    <th style="padding: 4px; background-color: #0a6b4e; color: white; font-weight: bold;">Medication
+                    </th>
+                    <th style="padding: 4px; background-color: #0a6b4e; color: white; font-weight: bold;">Dosage</th>
+                    <th style="padding: 4px; background-color: #0a6b4e; color: white; font-weight: bold;">Duration</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{HOME_MEDICATIONS}}
+            </tbody>
+        </table>
+        <!-- HOME_MEDICATIONS_SECTION_END -->
+
+        <!-- Patient Instructions -->
+        {{PATIENT_INSTRUCTIONS_SECTION}}
+
+        <!-- Follow-up Information -->
+        <div class="section-title"
+            style="margin: 8px 0 4px 0; padding-bottom: 2px; font-weight: bold; color: #0a6b4e; font-size: 11pt;">
+            Follow-up</div>
+        <div class="section-content" style="font-size: 9.5pt; line-height: 1.4;">
+            <div style="margin-bottom: 2px;"><strong>Follow-up Date:</strong> {{FOLLOW_UP_DATE}}</div>
+            <div style="margin-bottom: 2px;"><strong>Follow-up Type:</strong> {{FOLLOW_UP_TYPE}}</div>
+            <div><strong>Follow-up With:</strong> {{FOLLOW_UP_DOCTOR}}</div>
+        </div>
+
+        <!-- Signature Section -->
+        <div class="signature-section"
+            style="margin-top: 20px; padding-top: 8px; border-top: 1px solid #ddd; display: flex; justify-content: space-between; align-items: flex-end;">
+            <div class="signature-left" style="flex: 1; font-size: 8.5pt; color: #666;"></div>
+            <div class="signature-right" style="flex: 1; text-align: right;">
+                <div class="signature-box">
+                    <div style="font-weight: bold; margin-bottom: 2px; font-size: 9.5pt;">E-Signed by</div>
+                    <div style="font-weight: bold; font-size: 10.5pt;">{{DOCTOR_NAME}}</div>
+                    <div style="font-size: 8.5pt; color: #666;">{{DOCTOR_REGISTRATION}}</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer" style="position: fixed; bottom: 6mm; right: 8mm; font-size: 8pt; color: #555;">
+            Discharge Date: {{DISCHARGE_DATE}}
+        </div>
+
+    </div>
+</body>
+
+</html>

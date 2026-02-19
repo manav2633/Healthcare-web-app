@@ -1,0 +1,57 @@
+.layout {
+  display: flex;
+  min-height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+
+  // &.horizontalLayout {
+  //   flex-direction: column;
+  // }
+}
+
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background-color: #f5f6fa;
+  min-width: 0;
+  height: 100vh;
+  overflow-x: hidden;
+  width: 100%;
+}
+
+.content {
+  flex: 1;
+  // padding: 20px;
+  background: #f8f8f8;
+  overflow-y: auto;
+  overflow-x: hidden;
+  height: calc(100vh - 72px);
+  width: 100%;
+
+  &::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: #f1f1f1;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: #d1d5db;
+    border-radius: 4px;
+
+    &:hover {
+      background: #9ca3af;
+    }
+  }
+}
+
+// When horizontal layout (patient-consultation page)
+.horizontalLayout {
+  .content {
+    height: calc(100vh - 79px); // Header (48px) + HorizontalSidebar (24px) = 72px total
+    width: 100%;
+  }
+}
+

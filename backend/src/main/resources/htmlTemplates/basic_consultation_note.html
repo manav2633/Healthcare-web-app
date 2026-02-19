@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Consultation Note - {{PATIENT_NAME}}</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 6mm 8mm;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans', 'Noto Sans Devanagari', 'Noto Sans Gujarati', sans-serif;
+            font-size: 12pt;
+            font-size: 10pt;
+            color: #000;
+            margin: 0;
+            padding: 0;
+        }
+
+        .hindi {
+            font-family: 'Noto Sans Devanagari', 'Noto Sans', sans-serif;
+        }
+
+        .gujarati {
+            font-family: 'Noto Sans Gujarati', 'Noto Sans', sans-serif;
+        }
+
+        .advice-section strong,
+        .investigations-section strong {
+            font-size: 14pt;
+            font-weight: bold;
+        }
+
+        .page {
+            margin: 0;
+            background: #fff;
+        }
+
+        .header {
+            border-bottom: 1px solid #000;
+            padding-bottom: 8px;
+            margin-bottom: 10px;
+            overflow: hidden;
+        }
+
+        .doctor-info {
+            float: left;
+            width: 75%;
+        }
+
+        .logo {
+            float: right;
+            width: 23%;
+            text-align: right;
+            font-weight: bold;
+            font-size: 12pt;
+            padding-top: 3px;
+        }
+
+        .doctor-info h1 {
+            margin: 0;
+            font-size: 15pt;
+            color: #0a6b4e;
+        }
+
+        .doctor-info p {
+            margin: 2px 0 0 0;
+            font-size: 9pt;
+            color: #000;
+        }
+
+        .patient-info {
+            padding-bottom: 6px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-around;
+            font-size: 9pt;
+            overflow: hidden;
+        }
+
+        .patient-info>div:first-child {
+            width: 40%;
+        }
+
+        .patient-info>div {
+            float: left;
+            width: 25%;
+            margin-bottom: 3px;
+        }
+
+        .patient-info .label {
+            font-weight: bold;
+            margin-right: 4px;
+        }
+
+        .content {
+            display: table;
+            width: 100%;
+            margin-bottom: 15px;
+            table-layout: fixed;
+        }
+
+        .left {
+            display: table-cell;
+            width: 28%;
+            padding-right: 8px;
+            border-right: 1px solid #000000;
+            vertical-align: top;
+        }
+
+        .right {
+            display: table-cell;
+            width: 72%;
+            padding-left: 10px;
+            vertical-align: top;
+        }
+
+        .section-title {
+            font-weight: bold;
+            font-size: 11px;
+            margin: 10px 0 4px 0;
+            padding-bottom: 2px;
+        }
+
+        .section-title:first-child {
+            margin-top: 0;
+        }
+
+        .vitals {
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        .vital-row {
+            overflow: hidden;
+            margin-bottom: 2px;
+        }
+
+        .vital-key {
+            float: left;
+            font-weight: 400;
+            width: 35%;
+            font-size: 10px;
+        }
+
+        .vital-val {
+            float: left;
+            width: 63%;
+            text-align: left;
+            font-size: 10px;
+        }
+
+        ul.finding-list {
+            margin: 4px 0 0 16px;
+            padding: 0;
+        }
+
+        ul.finding-list li {
+            margin-bottom: 3px;
+        }
+
+        .empty {
+            color: #777;
+            font-style: italic;
+        }
+
+        table.medication-table {
+            width: 100%;
+            font-size: 10px;
+        }
+
+        table.medication-table th {
+            padding: 5px;
+            font-size: 10px;
+            text-align: left;
+        }
+
+        table.medication-table td {
+            padding: 5px;
+            vertical-align: top;
+            font-size: 10px;
+        }
+
+        table.medication-table th:nth-child(2),
+        table.medication-table th:nth-child(3),
+        table.medication-table td:nth-child(2),
+        table.medication-table td:nth-child(3) {
+            text-align: center;
+            width: 80px;
+        }
+
+        .med-comp {
+            font-size: 0.85em;
+            color: #666;
+            font-style: italic;
+            margin-top: 2px;
+        }
+
+        .med-when {
+            font-size: 0.85em;
+            color: #666;
+            margin-top: 2px;
+        }
+
+        .med-desc {
+            font-size: 0.9em;
+            color: #555;
+            margin-top: 2px;
+        }
+
+        .med-name {
+            font-weight: bold;
+        }
+
+        .followup-signature {
+            margin-top: 20px;
+            padding-top: 8px;
+            font-size: 9pt;
+            clear: both;
+            overflow: hidden;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .followup-left {
+            float: left;
+            width: 48%;
+        }
+
+        .med-label {
+            font-weight: 600;
+            color: #555;
+        }
+
+        .signature {
+            float: right;
+            width: 48%;
+            text-align: right;
+        }
+
+        .inner-signature {
+            display: inline-block;
+            text-align: center;
+        }
+
+        .footer {
+            position: fixed;
+            bottom: 6mm;
+            right: 8mm;
+            font-size: 8pt;
+            color: #555;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page">
+
+        <div class="header">
+            <div class="doctor-info">
+                <h1>{{DOCTOR_NAME}}</h1>
+                <p>{{DOCTOR_SPECIALTY}}</p>
+                <p>Contact: {{DOCTOR_CONTACT}} | Email: {{DOCTOR_EMAIL}}</p>
+            </div>
+            <div class="logo">UNIDOC</div>
+        </div>
+
+        <div class="patient-info">
+            <div><span class="label">Name:</span> {{PATIENT_NAME}} ({{PATIENT_AGE}}, {{PATIENT_GENDER}}) <span
+                    style="margin-left: 10px; font-weight: 600;"> MRN: </span> {{MRN}}
+            </div>
+            <div><span class="label">Mobile:</span> {{MOBILE}}</div>
+            <div><span class="label">Date:</span> {{DATE}}</div>
+        </div>
+
+        <div class="content">
+
+            <div class="left">
+
+                <div class="section-title">Chief Complaint</div>
+                <div style="font-size:10px;">{{CHIEF_COMPLAINT}}</div>
+
+                <!-- VITALS_SECTION_START -->
+                <div class="section-title">Vitals</div>
+                <div class="vitals">
+                    {{VITALS_ROWS}}
+                </div>
+                <!-- VITALS_SECTION_END -->
+
+                <!-- PHYSICAL_EXAM_SECTION_START -->
+                <div class="section-title">Physical Examination</div>
+
+                <!-- NORMAL_FINDINGS_START -->
+                <div style="font-weight:bold; margin-top:4px; font-size:9pt;">Normal Findings:</div>
+                <div style="font-size:10px;">
+                    {{PHYSICAL_EXAM_NORMAL}}
+                </div>
+                <!-- NORMAL_FINDINGS_END -->
+
+                <!-- ABNORMAL_FINDINGS_START -->
+                <div style="font-weight:bold; margin-top:8px; font-size:9pt;">Abnormal Findings:</div>
+                <div style="font-size:10px;">
+                    {{PHYSICAL_EXAM_ABNORMAL}}
+                </div>
+                <!-- ABNORMAL_FINDINGS_END -->
+
+                <!-- MILESTONE_SECTION_START -->
+                <div style="font-weight:bold; margin-top:8px; font-size:9pt;">Milestones:</div>
+                <div style="font-size:10px;">
+                    {{MILESTONE_HISTORY}}
+                </div>
+                <!-- MILESTONE_SECTION_END -->
+
+                <!-- PHYSICAL_EXAM_SECTION_END -->
+
+            </div>
+
+            <div class="right">
+
+                <div class="section-title">Clinical Summary</div>
+                <div style="font-size:10px;">{{CLINICAL_SUMMARY}}</div>
+
+                <!-- INVESTIGATIONS_SECTION_START -->
+                <div class="section-title">Investigations</div>
+                <div style="font-size:10px;">{{INVESTIGATIONS}}</div>
+                <!-- INVESTIGATIONS_SECTION_END -->
+
+                <div class="section-title">Diagnosis</div>
+                <div style="font-size:10px;">{{DIAGNOSIS}}</div>
+
+                <!-- MEDICATIONS_SECTION_START -->
+                <table class="medication-table">
+                    <thead>
+                        <tr>
+                            <th>Medications (Rx)</th>
+                            <th>Dosage</th>
+                            <th>Duration</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {{MEDICATION_ROWS}}
+                    </tbody>
+                </table>
+                <!-- MEDICATIONS_SECTION_END -->
+
+
+
+                <!-- VACCINATION_LIST_SECTION_START -->
+                <div class="section-title">Vaccination Record</div>
+                <div style="font-size:10px;">{{VACCINATION_LIST}}</div>
+                <!-- VACCINATION_LIST_SECTION_END -->
+
+                <!-- VACCINATION_SUMMARY_SECTION_START -->
+                <div class="section-title">Vaccination Summary</div>
+                <div style="font-size:10px;">{{VACCINATION_SUMMARY}}</div>
+                <!-- VACCINATION_SUMMARY_SECTION_END -->
+
+                <!-- ADVICE_SECTION_START -->
+                <div class="section-title">Advice</div>
+                <div style="font-size:11px;">{{ADVICE}}</div>
+                <!-- ADVICE_SECTION_END -->
+
+            </div>
+        </div>
+
+        <div class="followup-signature">
+            <div class="followup-left">
+                <strong>Follow Up:</strong> {{FOLLOW_UP}}
+            </div>
+
+            <div class="signature">
+                <div class="inner-signature">
+                    <strong>E-Signed by</strong><br />
+                    <span style="font-weight:bold; font-size:11pt;">{{DOCTOR_NAME}}</span><br />
+                    {{DOCTOR_REGISTRATION}}
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <!-- Appointment Date: {{APPOINTMENT_DATE}} -->
+        </div>
+
+    </div>
+</body>
+
+</html>
